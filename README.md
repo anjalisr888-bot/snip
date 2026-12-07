@@ -34,7 +34,7 @@ Requires Docker with Compose.
 docker compose up -d --build --wait
 ```
 
-Open http://localhost:8000/docs. PostgreSQL initializes from schema.sql on a fresh volume.
+Open http://localhost:8000 for the SNIP homepage, or http://localhost:8000/docs for Swagger. PostgreSQL initializes from schema.sql on a fresh volume.
 
 ```bash
 curl -X POST http://localhost:8000/shorten -H 'Content-Type: application/json' -d '{"url":"https://example.com","alias":"demo-link","expires_in_days":7}'
@@ -43,6 +43,13 @@ curl http://localhost:8000/stats/demo-link
 ```
 
 Use a different alias if demo-link already exists.
+
+## Web interface
+
+- `/` — create short links, copy them, and look up analytics.
+- `/dashboard/{short_code}` — live click totals, daily bar chart, traffic-source chart, refresh and copy controls.
+- Light/dark theme is saved in the browser. No frontend framework or external chart CDN is required.
+- `/stats/{short_code}` remains the JSON API.
 
 ## API
 
@@ -93,8 +100,8 @@ GitHub Actions starts PostgreSQL, installs dependencies, runs pytest, builds the
 
 ## Limitations and roadmap
 
-- Week 6 HTML analytics dashboard is not implemented in the current main codebase.
-- The current schema limits short codes to 20 characters while alias validation permits up to 30; align these before public deployment.
+- Analytics dashboards are public, like the existing stats API; do not share sensitive links.
+- Custom aliases are limited to 3–20 characters to match the database schema.
 - Analytics endpoints are public; add access controls if analytics should be private.
 - Rate limiter and cache are not shared across processes. Review proxy trust, abuse prevention, privacy and HTTPS before public launch.
 - Live deployment and CI status must be verified; no live URL is claimed.

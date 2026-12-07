@@ -1,4 +1,6 @@
 import re
+from pathlib import Path
+from fastapi.responses import FileResponse
 from datetime import datetime, timedelta, timezone
 
 from fastapi import FastAPI, HTTPException, Request
@@ -18,8 +20,8 @@ app = FastAPI()
 cache = LRUCache(1000)
 limiter = RateLimiter(capacity=100, refill_rate=50)  # burst of 100, then 50 requests/second per IP
 
-ALIAS_PATTERN = re.compile(r"^[A-Za-z0-9_-]{3,30}$")
-RESERVED = {"docs", "redoc", "openapi.json", "shorten", "favicon.ico", "stats"}
+ALIAS_PATTERN = re.compile(r"^[A-Za-z0-9_-]{3,20}$")
+RESERVED = {"docs", "redoc", "openapi.json", "shorten", "favicon.ico", "stats", "dashboard"}
 
 EXEMPT_PATHS = {"/docs", "/redoc", "/openapi.json"}
 
@@ -57,7 +59,7 @@ def shorten(req: ShortenRequest):
         if not ALIAS_PATTERN.match(req.alias):
             raise HTTPException(
                 status_code=422,
-                detail="Alias must be 3-30 characters: letters, numbers, - or _",
+                detail="Alias must be 3-20 characters: letters, numbers, - or _",
             )
         if req.alias.lower() in RESERVED:
             raise HTTPException(status_code=422, detail="This alias is reserved")
@@ -122,6 +124,17 @@ def stats(short_code: str):
         "clicks_per_day": [{"date": str(d), "clicks": c} for d, c in per_day],
         "top_referrers": [{"referrer": r, "clicks": c} for r, c in referrers],
     }
+
+
+WEB_PAGE = Path(__file__).parent / "web" / "index.html"
+
+@app.get("/", include_in_schema=False)
+def homepage():
+    return FileResponse(WEB_PAGE, media_type="text/html")
+
+@app.get("/dashboard/{short_code}", include_in_schema=False)
+def dashboard(short_code: str):
+    return FileResponse(WEB_PAGE, media_type="text/html")
 
 
 @app.get("/{short_code}")
