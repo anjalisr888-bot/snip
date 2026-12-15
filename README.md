@@ -105,3 +105,13 @@ GitHub Actions starts PostgreSQL, installs dependencies, runs pytest, builds the
 - Analytics endpoints are public; add access controls if analytics should be private.
 - Rate limiter and cache are not shared across processes. Review proxy trust, abuse prevention, privacy and HTTPS before public launch.
 - Live deployment and CI status must be verified; no live URL is claimed.
+
+- ## Copyright and Usage
+
+Copyright © 2026 Anjali. All rights reserved.
+
+SNIP is a personal software development and portfolio project developed for educational and professional purposes.
+
+This repository is publicly available for viewing and evaluation. Unauthorized reproduction, redistribution, or presentation of this project as one's own work is not permitted.
+
+Please contact the author for permission to reuse or distribute the source code.
