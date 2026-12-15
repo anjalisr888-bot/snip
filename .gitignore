@@ -218,3 +218,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# SNIP additional security protection
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local database backups
+*.dump
+*.backup
+
+# Local IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
